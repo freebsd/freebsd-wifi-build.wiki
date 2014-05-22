@@ -23,8 +23,9 @@ It uses a AR7240 switch.
 - Enter upload command (tftp> put /tftpboot/wzr300hp-tftp.bin)
 - Power on router and let it TFTP the image from your FreeBSD host
 - The router will configure itself for 192.168.11
+    
     BUFFALO U-BOOT Ver 1.00
-      == CPU:400MHz, DDR:400MHz, AHB:200MHz ==
+    == CPU:400MHz, DDR:400MHz, AHB:200MHz ==
     PB93 (ar7241 - Virian) U-boot
     DRAM:  64 MB
     WAN port disabling: done
@@ -47,8 +48,8 @@ It uses a AR7240 switch.
     Memory Test start(80000000) end(83F00000) size(03F00000)
     Pattern 00000000  Writing...  Reading...
     Memory Test OK
-    ### buf_ver=[1.00] U-Boot Ver.=[1.00]
-    ### build_date(env)=[May 21 2012 - 06:39:59] build_date(bin)=[May 21 2012 - 06:39:59]
+    buf_ver=[1.00] U-Boot Ver.=[1.00]
+    build_date(env)=[May 21 2012 - 06:39:59] build_date(bin)=[May 21 2012 - 06:39:59]
     ag7240_enet_initialize...
     Reading MAC Address from ENV(0x83f8c2f8)
     No valid address in Flash. Using fixed address
