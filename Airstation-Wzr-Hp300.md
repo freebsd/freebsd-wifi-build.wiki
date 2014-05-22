@@ -10,7 +10,6 @@ It uses a AR7240 switch.
     # /path/to/build/bin/build wzr300hp buildworld buildkernel installworld installkernel distribution mfsroot fsimage airstation
 
 # Uploading firmware
-
 - The Airstation build will produce put for your use via tftp from a host.
 - Connect your router's LAN 1 port to a FreeBSD host (model B0 A1)
 - If LAN port 1 does not work, try LAN port 4 (model B1 A0)
@@ -23,13 +22,13 @@ It uses a AR7240 switch.
 - Enter upload command (tftp> put /tftpboot/wzr300hp-tftp.bin)
 - Power on router and let it TFTP the image from your FreeBSD host
 - The router will configure itself for 192.168.11
-    
+
     BUFFALO U-BOOT Ver 1.00
     == CPU:400MHz, DDR:400MHz, AHB:200MHz ==
     PB93 (ar7241 - Virian) U-boot
     DRAM:  64 MB
     WAN port disabling: done
-    Top of RAM usable for U-Boot at: 84000000
+    Top of RAM usable for U-Boot at: 84000000`
     Reserving 267k for U-Boot at: 83fbc000
     Reserving 192k for malloc() at: 83f8c000
     Reserving 44 Bytes for Board Info at: 83f8bfd4
@@ -65,9 +64,7 @@ It uses a AR7240 switch.
     eth1 up
     eth0  02:AA:BB:CC:DD:1A
     , eth1  00:03:7F:09:0B:AD
-    
     dup 1 speed 1000
-    
     tftp server(receive) go, waiting:4[sec]
     Load address: 0x81f00000
     $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
@@ -91,10 +88,8 @@ It uses a AR7240 switch.
     	 $$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$$
     tftp server done
     Bytes transferred = 6190112 (5e7420 hex)
-    
     Airstation Public header
     Recv fw image [6190080] bytes, now writing...
-    
     flash-addr 0xBF060000 - 0xBF64FFFF
     search sector 0xbf060000 - 0xbf64ffff
     BANK #1 (6 : 100)
@@ -116,8 +111,7 @@ It uses a AR7240 switch.
       192  ................................
       224  ................................
     
-    First 0x6 last 0x64 sector size 0x10000
-     100
+    First 0x6 last 0x64 sector size 0x10000 100
     Erased 95 sectors
     Copy to Flash... 
      Copy 6190080 byte to Flash...
@@ -398,8 +392,7 @@ It uses a AR7240 switch.
     
     FreeBSD/mips (freebsd-wifi-build) (ttyu0)
     
-    login: 
-    
+    login:
 
 # Default boot
 
