@@ -21,7 +21,7 @@
 
 ## D-Link
 
-- [Dlink Dir825B1]
+- [Dlink-Dir825B1]
 - [DIR-825](DlinkDir825)
 
 ## 8devices
