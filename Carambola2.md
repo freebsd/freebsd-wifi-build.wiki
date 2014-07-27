@@ -32,12 +32,15 @@ The development board breaks these out:
 - (TODO) build an updated uboot port with the lzma kernel support
 - Build FreeBSD:
 
-    # cd /path/to/head/checkout/src
-    # /path/to/buildscripts/build carambola2 buildworld buildkernel installworld installkernel distribution mfsroot fsimage uboot
+```
+# cd /path/to/head/checkout/src
+# /path/to/buildscripts/build carambola2 buildworld buildkernel installworld installkernel distribution mfsroot fsimage uboot
+```
 
 - Power up the board via mini-USB and connect via console
 - Hit a key to interrupt the boot process:
 
+```
     U-Boot 1.1.4 (Feb  8 2013 - 11:41:32)
     
     AP121-2MB (ar9330) U-boot
@@ -74,22 +77,28 @@ The development board breaks these out:
     eth1 up
     eth0, eth1
     Hit any key to stop autoboot:  0 
+```
 
 - Erase the existing openwrt image:
 
+```
     ar7240> erase 0x9f050000 +0xd90000
     Erase Flash from 0x9f050000 to 0x9fddffff in Bank # 1 
     First 0x5 last 0xdd sector size 0x10000
      221
     Erased 217 sectors
+```
 
 - Setup the default IP address for local and tftp server:
 
+```
     ar7240> setenv ipaddr 192.168.169.3
     ar7240> setenv serverip 192.168.169.2
+```
 
 - TFTP and flash the userland. Ensure that the resulting image is no bigger than 0xfbb000 bytes else you will overwrite the calibration data!
 
+```
     ar7240> tftpboot 0x80050000 mfsroot-carambola2.img.ulzma
     eth0 link down
     FAIL
@@ -115,9 +124,11 @@ The development board breaks these out:
     ar7240> cp.b 0x80050000 0x9f250000 $filesize
     Copy to Flash... write addr: 9f250000
     done
+```
 
 - TFTP and flash the kernel. Ensure that the resulting image is no bigger than 0x200000 bytes (2 megabytes) or it will overwrite the userland!
 
+```
     ar7240> tftpboot 0x80050000 kernel.CARAMBOLA2.lzma.uImage
     eth0 link down
     FAIL
@@ -134,9 +145,11 @@ The development board breaks these out:
     ar7240> cp.b 0x80050000 0x9f050000 $filesize
     Copy to Flash... write addr: 9f050000
     done
+```
 
 - Reboot by typing "reboot" and ensure it boots FreeBSD.
 
+```
 # Log
 
     
@@ -828,3 +841,5 @@ The development board breaks these out:
     FreeBSD/mips (freebsd-wifi-build) (ttyu0)
     
     login: root
+
+```
