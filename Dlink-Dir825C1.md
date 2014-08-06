@@ -18,6 +18,7 @@ The DIR-825C1 is a Atheros Mips 74k based wireless router.
        http://freebsd-wifi-build.googlecode.com/svn/wiki/images/DLink_Firmware_Menu.png
 - Flash and reboot will happen automagically, should take about 5 minutes
 - Output should look something like this on your serial console.
+```
     XXX Begin firmware upgrade..., snvram_commit: size crc 10000 erasesize:10000, nvram->size: 8029DB28
     ize(5907482)
     dump: [30 30 44 42 31 32 30 41 52 39 33 34 34 2D 52 54 2D 31 30 31 32 31 34 2D 30 30 ]
@@ -422,6 +423,7 @@ The DIR-825C1 is a Atheros Mips 74k based wireless router.
     FreeBSD/mips (freebsd-wifi-build) (ttyu0)
     
     login:
+```
 - Firmware Upload via Recovery Loader
 - I've found that the uboot loader is doing something that causes FreeBSD some amount of trouble.  To reliably get the Recovery Loader to work, I've had to run "progmac" from the uboot prompt **and** ping my desktop/laptop.  Rebooting a second time into the recovery loader seems to be required after this process to reliably get the Recovery Loader to be able to communicate with the desktop/laptop I am using.  I suspect something low level in arp is at play here.
 - Configure your laptop as 192.168.0.107/24
@@ -433,6 +435,8 @@ The DIR-825C1 is a Atheros Mips 74k based wireless router.
 If you added a serial console, you'll see the device receive the file, verify the filetype (but not the size, sigh) and write it to the device.
 
 It will then reboot into FreeBSD.
+
+``
     U-Boot 1.1.4 Rev: 322 (Feb 24 2012 - 16:52:02)
     
     U-boot DB120
@@ -730,7 +734,7 @@ It will then reboot into FreeBSD.
     FreeBSD/mips (freebsd-wifi-build) (ttyu0)
     
     login:
-
+```
 # Default boot
 
 - bridge0 - 192.168.1.20/24
@@ -742,7 +746,7 @@ It will then reboot into FreeBSD.
 - Go into firmware recovery via the power on/hold reset button method.
 - Hit ctrl-c when the machine enters diagnostic mode
 
-
+```
     U-Boot 1.1.4 Rev: 322 (Feb 24 2012 - 16:52:02)
     
     U-boot DB120
@@ -824,6 +828,8 @@ It will then reboot into FreeBSD.
     ethact=eth0
     
     Environment size: 694/65532 bytes
+```
+
 # Current Issues
 
 # Further information
