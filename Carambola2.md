@@ -147,7 +147,7 @@ The development board breaks these out:
     done
 ```
 
-- Reboot by typing "reboot" and ensure it boots FreeBSD.
+- Reboot by typing "reset" and ensure it boots FreeBSD.
 
 ```
 # Log
