@@ -38,7 +38,7 @@ The development board breaks these out:
 ```
 
 - Power up the board via mini-USB and connect via console
-- Hit a key to interrupt the boot process:
+- Press the escape key to interrupt the boot process (Any other key will expedite the timeout):
 
 ```
     U-Boot 1.1.4 (Feb  8 2013 - 11:41:32)
