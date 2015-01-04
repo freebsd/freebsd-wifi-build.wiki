@@ -412,7 +412,7 @@ Kernel:
     Logging in with home = "/".
     #
 
-## Building FreeBSD/MIPS for db120:
+# Building FreeBSD/MIPS for db120:
 
 cd /data/freebsd/mips/head/src
 /data/freebsd/build/bin/build db120 buildworld buildkernel installworld installkernel distribution mfsroot fsimage uboot
