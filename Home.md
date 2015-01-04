@@ -22,16 +22,10 @@ The build scripts make a few assumptions:
 - Check out a source tree - I use /data/freebsd/mips/head/src
 - Check out these build scripts - I use /data/freebsd/build
 - Make sure you've written, adapted or checked the configuration file in question - here these live in /data/freebsd/build/cfg/
-- Copy the kernel configuration files into place - for now, the only build platform is MIPS, so I just do:
-- cp /data/freebsd/build/kern/`*` /data/freebsd/mips/head/src/sys/mips/conf/
-- Since the athtools are installed by default in /usr/local/ but the build system doesn't know about this, create the directory manually
-- mkdir -p /data/freebsd/mips/head/root/(archname)/usr/local/bin
-- mkdir -p /data/freebsd/mips/head/root/(archname)/usr/local/libdata/athprom
-
 - Run the build/install as root, with the platformname matching what you've chosen from /data/freebsd/build/cfg/(platformname):
 - cd /data/freebsd/mips/head/src/
-- /data/freebsd/build/bin/build (platformname) buildworld buildkernel installworld installkernel
-- build the firmware:
-- /data/freebsd/build/bin/build_mfsroot (platformname)
-- /data/freebsd/build/bin/build_fsimage (platformname)
-- /data/freebsd/build/bin/build_ubnt (platformname)
+- /data/freebsd/build/bin/build (platformname) buildworld buildkernel installworld installkernel distribution
+- build the firmware - this depends on the platform in question.
+- For "routerstation pro", it's a ubiquiti board, so do /data/freebsd/build/bin/build rspro mfsroot fsimage ubnt
+- For say, the dlink dir825b1, it'll be /data/freebsd/build/bin/build dir825b1 mfsroot fsimage dlink
+- For the atheros reference boards that use uboot, it'll be /data/freebsd/build/bin/build (board) mfsroot fsimage uboot
