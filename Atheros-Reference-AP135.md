@@ -7,6 +7,13 @@ The AP135 is a Qualcomm Atheros reference board, with:
  * AR8327 ethernet switch;
  * QCA9880v2 3x3 11ac PCIe NIC.
 
+The five switch ports are connected to the AR8327:
+
+  * port 1-4 LAN map to AR8327 port 1-4
+  * port 5 (WAN) maps to AR8327 port 5
+  * SoC arge1 (GMAC0) maps to the AR8327 CPU port (GMAC0)
+  * SoC arge0 (GMAC1) maps to the AR8327 GMAC6
+
 The initial boot information and environment is as follows:
 
 ```
@@ -92,3 +99,76 @@ The tftpboot kernel (kernel.AP135); compressed kernel (kernel.AP135.lzma.uImage)
 
 
 ### Flashing the unit
+
+Erase the rootfs+kernel partition - for now the images fit within an 8MiB size, even though the flash is 16MiB.
+
+```
+ath> erase 0x9f050000 +0x780000
+Erasing flash... 
+First 0x5 last 0x7c sector size 0x10000
+ 124
+Erased 120 sectors
+```
+
+Copy over the kernel:
+
+```
+ath> tftpboot 0x800050000 kernel.AP135.lzma.uImage
+Trying eth0
+dup 1 speed 1000
+Using eth0 device
+TFTP from server 192.168.2.10; our IP address is 192.168.2.1
+Filename 'kernel.AP135.lzma.uImage'.
+Load address: 0x50000
+Loading: #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 ######
+done
+Bytes transferred = 1357553 (14b6f1 hex)
+ath> cp.b 0x80050000 0x9f680000 $filesize
+Copy to Flash... write addr: 9f680000
+done
+ath> 
+```
+Copy over the rootfs:
+
+```
+ath> tftpboot 0x80050000 mfsroot-ap135.img.ulzma
+Trying eth0
+Using eth0 device
+TFTP from server 192.168.2.10; our IP address is 192.168.2.1
+Filename 'mfsroot-ap135.img.ulzma'.
+Load address: 0x80050000
+Loading: #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 #################################################################
+	 ####################
+done
+Bytes transferred = 4424704 (438400 hex)
+ath> cp.b 0x80050000 0x9f050000 $filesize
+Copy to Flash... write addr: 9f050000
+done
+ath>
+```
+
+Finally, boot:
+
+```
+ath> reset
+```
+
+### TODO
+
+  * The unit has 16MiB flash, but the generated image is still 8MiB. It's mostly so it can be a drop-in replacement for the Atheros supplied firmware - it can be moved around and made bigger, but then the environment 'bootcmd' needs updating.
