@@ -1,5 +1,9 @@
 This is just a quick braindump; it'll get tidied up soon.
 
+TODO:
+
+* Figure out where the caldata is hiding and why the AR9300 HAL in FreeBSD isn't understanding what's in the last 64KiB of flash.
+
 OpenWRT data:
 
 http://wiki.openwrt.org/toh/tp-link/tl-wr1043nd
