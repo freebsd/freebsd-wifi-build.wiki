@@ -18,18 +18,18 @@ Then, via serial console (which you have to add pins for, and get a 3.3v USB RS2
 * power on
 * type 'tpl' over and over until it drops you into the uboot prompt
 
-'''
+```
 setenv ipaddr (local IP)
 setenv serverip (TFTP server IP)
 tftp 0x80060000 TL-WR1043NDv2.factory.bin
 erase 0x9f020000 +0x7c0000
 cp.b 0x80060000 0x9f020000 0x7c0000
 reset
-'''
+```
 
 It should then boot FreeBSD.
 
-'''
+```
 ap135> reset
 
 U-Boot 1.1.4 (Jun 13 2014 - 15:14:01)
@@ -269,4 +269,4 @@ Logging in with home = "/".
 uname # uname -a
 FreeBSD freebsd-wifi-build 11.0-CURRENT FreeBSD 11.0-CURRENT #3 r279943M: Sat Mar 14 00:45:55 PDT 2015     adrian@lucy-11i386:/usr/home/adrian/work/freebsd/head-embedded/obj/mips/mips.mips/usr/home/adrian/work/freebsd/head-embedded/src/sys/TL-WR1043NDv2  mips
 # 
-'''
+```
