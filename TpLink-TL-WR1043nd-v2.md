@@ -2,7 +2,7 @@ This is just a quick braindump; it'll get tidied up soon.
 
 TODO:
 
-* Figure out where the caldata is hiding and why the AR9300 HAL in FreeBSD isn't understanding what's in the last 64KiB of flash.
+* Figure out a decent fix for setting a default ath0 MAC address - the EEPROM has it as 00:02:03:04:05:06. Sigh.
 
 OpenWRT data:
 
