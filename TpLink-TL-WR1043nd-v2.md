@@ -4,12 +4,41 @@ TODO:
 
 * Figure out a decent fix for setting a default ath0 MAC address - the EEPROM has it as 00:02:03:04:05:06. Sigh.
 * Yes, this means that at least for now, a static mac address will need to be set via 'netif_parent_cfg' (eg netif_wlan0_parent_cfg="ether xx:xx:xx:xx:xx:xx")
+* Add support to arswitch to read 'hints' for a default per-port vlan configuration so LAN/WAN segmentation works.
 
 OpenWRT data:
 
 http://wiki.openwrt.org/toh/tp-link/tl-wr1043nd
 
 Look at the v2 bits, not the v1 bits.
+
+== Hardware Details ==
+
+* QCA9558 SoC, 720MHz
+* 64 MiB RAM
+* 8 MiB NOR flash
+* 3x3 2GHz 802.11n
+* AR8327N switch
+* 2 USB 2.0 ethernet ports
+
+== Ethernet Switch details ==
+
+The AR8327 has two CPU ports and 5 external ports. Here's how they're hooked up:
+
+* port0 (internal) - SoC arge1
+* port1 - LAN1
+* port2 - LAN2
+* port3 - LAN3
+* port4 - LAN4
+* port5 - WAN
+* port6 (internal) - SoC arge0
+
+It's arranged this way because the arge0 port in the QCA955x SoC has extra features (which FreeBSD/Linux currently doesn't use) - hardware NAT and routing support, for example.
+
+The switch defaults to booting as all ports connected to all other ports. So there's no LAN/WAN distinction. You can use the etherswitchcfg tool to create either dot1q VLANs or per-port VLANs to segment traffic between LAN and WAN.
+
+(TODO: add an example here for per-port VLANs.)
+
 
 To build:
 
