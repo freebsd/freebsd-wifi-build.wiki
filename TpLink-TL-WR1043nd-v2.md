@@ -3,6 +3,7 @@ This is just a quick braindump; it'll get tidied up soon.
 TODO:
 
 * Figure out a decent fix for setting a default ath0 MAC address - the EEPROM has it as 00:02:03:04:05:06. Sigh.
+* Yes, this means that at least for now, a static mac address will need to be set via 'netif_parent_cfg' (eg netif_wlan0_parent_cfg="ether xx:xx:xx:xx:xx:xx")
 
 OpenWRT data:
 
