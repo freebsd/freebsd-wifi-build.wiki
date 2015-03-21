@@ -7,4 +7,4 @@ It uses a AR8316 switch and 2xAR9280 wireless chipsets.
 
 # Building firmware
 
-    # /path/to/build/bin/build wzrhpag300h buildworld buildkernel installworld installkernel distribution mfsroot fsimage airstation
+    # /path/to/build/bin/build wzrhpag300h
