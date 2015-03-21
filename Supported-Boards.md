@@ -1,23 +1,33 @@
 # Boards which are currently supported
 
+Note: This isn't exhaustive; you should check the wiki list and cfg 
+
 # Supported Boards
 
 ## Atheros Reference Designs
 
 - PB42
 - [PB47](AtherosReferencePB47)
+- AP91
+- AP94
 - [AP96](AtherosReferenceAP96)
+- AP99
 - DB120
+- AP135
 
 ## Ubiquiti
 
 - Routerstation
 - Routerstation Pro
 - [LS-SR71](UbntLssr71)
+- Picostation m2hp
 
 ## TP-Link
 
 - [WR-1043nd](TpLinkTLWR1043ND)
+- TL-WR1043nd v2
+- TL-WDR3600 (1.5)
+- TL-MR3020
 
 ## D-Link
 
