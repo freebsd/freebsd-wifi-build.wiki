@@ -7,7 +7,7 @@ It uses a AR7240 switch.
 
 # Building firmware
 
-    # /path/to/build/bin/build wzr300hp buildworld buildkernel installworld installkernel distribution mfsroot fsimage airstation
+    # /path/to/build/bin/build wzr300hp
 
 # Uploading firmware
 - The Airstation build will produce put for your use via tftp from a host.
