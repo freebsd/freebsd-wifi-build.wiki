@@ -34,7 +34,7 @@ The development board breaks these out:
 
 ```
 # cd /path/to/head/checkout/src
-# /path/to/buildscripts/build carambola2 buildworld buildkernel installworld installkernel distribution mfsroot fsimage uboot
+# /path/to/buildscripts/build carambola2
 ```
 
 - Power up the board via mini-USB and connect via console
