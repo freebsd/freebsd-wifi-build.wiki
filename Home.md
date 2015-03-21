@@ -21,11 +21,9 @@ The build scripts make a few assumptions:
 
 - Check out a source tree - I use /data/freebsd/mips/head/src
 - Check out these build scripts - I use /data/freebsd/build
+- Make sure /tftpboot/ exists and you can write to it
 - Make sure you've written, adapted or checked the configuration file in question - here these live in /data/freebsd/build/cfg/
-- Run the build/install as root, with the platformname matching what you've chosen from /data/freebsd/build/cfg/(platformname):
 - cd /data/freebsd/mips/head/src/
-- /data/freebsd/build/bin/build (platformname) buildworld buildkernel installworld installkernel distribution
-- build the firmware - this depends on the platform in question.
-- For "routerstation pro", it's a ubiquiti board, so do /data/freebsd/build/bin/build rspro mfsroot fsimage ubnt
-- For say, the dlink dir825b1, it'll be /data/freebsd/build/bin/build dir825b1 mfsroot fsimage dlink
-- For the atheros reference boards that use uboot, it'll be /data/freebsd/build/bin/build (board) mfsroot fsimage uboot
+- /data/freebsd/build/bin/build (platformname)
+
+It should put the kernel, mfsroot and relevant flash files in /tftpboot/ .
