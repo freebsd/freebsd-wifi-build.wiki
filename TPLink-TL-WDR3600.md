@@ -10,9 +10,61 @@ These are just notes for the TP-Link TL-WDR3600 (Ver 1.5).
 * 2x USB 2.0 ports
 * 5 port gigabit ethernet switch (AR8327N)
 
+## Building
+
+* Make sure /tftpboot exists and is writable by you
+* checkout freebsd-wifi-build somewhere
+* checkout freebsd-head somewhere
+```
+$ cd /path/to/freebsd
+$ /path/to/freebsd-wifi-build/bin/build tl-wdr3600
+```
+
+It'll spit out a factory image in /tftpboot/ that you flash.
+
+## Flashing
+
+* Erase the flash:
+
+```
+db12x> erase 0x9f020000 +7c0000
+
+First 0x2 last 0x7d sector size 0x10000                                                                                                                                                                                                  125
+Erased 124 sectors
+```
+
+* TFTP the factory image over
+```
+db12x> setenv ipaddr <your ip>
+db12x> setenv serverip <tftp server ip>
+db12x> tftpboot 0x80050000 tl-wdr3600.factory.img
+```
+
+* Copy it into flash
+
+```
+db12x> cp.b 0x81000000 0x9f020000 0x7c0000
+
+Copy to Flash... write addr: 9f020000
+done
+```
+
+* Reset:
+
+```
+db12x> reset
+```
+
 ## Issues
 
-* ath0/ath1 MAC addresses are not set at boot - you must override them with valid MAC addresses before they're usable.
+* ath0/ath1 MAC addresses are not set at boot - you must override them with valid MAC addresses before they're usable. So get the MAC address from arge0, then in /etc/cfg/rc.conf, put something like this (as well as the rest of the configuration for ath0/ath1 from the example configuration file):
+
+```
+netif_ath0_macaddr="<some MAC>"
+netif_ath1_macaddr="<some MAC>"
+```
+
+Until it's done automatically, you need to just subtract 2 from the arge0 MAC for ath0, and 1 from the arge0 MAC for ath1.
 
 ## OpenWRT details
 
