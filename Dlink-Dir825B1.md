@@ -8,7 +8,8 @@ It uses a Realtek ethernet switch rather than the AR8216 switch.
 
 # Building firmware
 
-    # /path/to/build/bin/build dir825b1 buildworld buildkernel installworld installkernel distribution mfsroot fsimage dlink
+    $ cd /path/to/freebsd/src
+    $ /path/to/build/bin/build dir825b1
 
 # Uploading firmware
 
