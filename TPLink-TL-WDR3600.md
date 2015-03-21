@@ -1,6 +1,31 @@
 These are just notes for the TP-Link TL-WDR3600 (Ver 1.5).
 
-boot messages:
+## Hardware
+
+* AR9344, 560MHz
+* 128MB RAM
+* 8MB flash
+* 2x2 2GHz SoC wifi
+* 2x2 5GHz AR9580 wifi
+* 2x USB 2.0 ports
+* 5 port gigabit ethernet switch (AR8327N)
+
+## Issues
+
+* ath0/ath1 MAC addresses are not set at boot - you must override them with valid MAC addresses before they're usable.
+
+## OpenWRT details
+
+* http://wiki.openwrt.org/toh/tp-link/tl-wdr4300
+* http://wiki.openwrt.org/toh/tp-link/tl-wdr3600
+
+## Serial port
+
+It's the same as the TL-WR1043nd (and 1043nd v2) - it's in a different spot on the board, but the pinouts are the same.
+
+* http://wiki.openwrt.org/toh/tp-link/tl-wr1043nd
+
+## Bootloader messages
 
 ```
 U-Boot 1.1.4 (Sep  9 2013 - 14:28:41)
@@ -68,8 +93,15 @@ ethact=eth0
 Environment size: 686/65532 bytes
 db12x> 
 ```
+## Building an image
 
-Tricky things:
+* Check out FreeBSD-HEAD
+* Run:
+```
+$ /path/to/freebsd-wifi-build/build/bin/build tl-wr3600
+```
+* The image is in /tftpboot/tl-wdr3600.factory.bin
 
-* Need to add GPIO RX LNA control stuff to FreeBSD or 2GHz will be terrible
-* Image creation?
+## Default login details
+
+* All the ethernet ports should work - it's on 192.168.1.20/24, user 'user' and 'root' have no passwords. You can telnet in as the user 'user'.
