@@ -7,7 +7,8 @@ The DIR-825C1 is a Atheros Mips 74k based wireless router.
 
 # Building firmware
 
-    # /path/to/build/bin/build dir825c1 buildworld buildkernel installworld installkernel distribution mfsroot fsimage dlink
+    $ cd /path/to/freebsd/src
+    $ /path/to/build/bin/build dir825c1
 
 # Uploading firmware
 
