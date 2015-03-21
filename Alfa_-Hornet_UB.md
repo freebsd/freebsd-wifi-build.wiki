@@ -14,8 +14,8 @@ I've used a 5v switch mode supply. I think it needs a 12v switch mode supply. Ma
  
 # Building
 
-    # cd /path/to/head/checkout/src
-    # /path/to/buildscripts/build carambola2 buildworld buildkernel installworld installkernel distribution mfsroot fsimage uboot
+    $ cd /path/to/head/checkout/src
+    $ /path/to/buildscripts/build alfa_hornet_ub
 
 # Installing
 
