@@ -56,9 +56,9 @@ Then, via serial console (which you have to add pins for, and get a 3.3v USB RS2
 ```
 setenv ipaddr (local IP)
 setenv serverip (TFTP server IP)
-tftp 0x80060000 TL-WR1043NDv2.factory.bin
-erase 0x9f020000 +0x7c0000
-cp.b 0x80060000 0x9f020000 0x7c0000
+tftp 0x80060000 tl-wr1043ndv2.factory.bin
+erase 0x9f020000 +0x7b0000
+cp.b 0x80060000 0x9f020000 0x7b0000
 reset
 ```
 
