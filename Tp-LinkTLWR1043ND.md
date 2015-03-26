@@ -46,7 +46,7 @@ Please connect the ethernet to the WAN port.
     erase 0xbf020000 +7b0000
     
     # Load the firmware image into RAM
-    tftpboot 0x80050000 TP-WN1043ND.factory.bin
+    tftpboot 0x80050000 tl-wr1043nd.factory.bin
     
     # Copy the firmware image from RAM to the flash.  Again, don't mess this line up!
     cp.b 0x80050000 0xbf020000 0x7b0000
