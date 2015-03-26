@@ -43,13 +43,13 @@ Please connect the ethernet to the WAN port.
     setenv serverip 192.168.1.16
     
     # This erases the flash between uboot and the firmware configuration area.  Whatever you do, don't mistype this!
-    erase 0xbf020000 +7c0000
+    erase 0xbf020000 +7b0000
     
     # Load the firmware image into RAM
     tftpboot 0x81000000 TP-WN1043ND.factory.bin
     
     # Copy the firmware image from RAM to the flash.  Again, don't mess this line up!
-    cp.b 0x81000000 0xbf020000 0x7c0000
+    cp.b 0x81000000 0xbf020000 0x7b0000
     
     # Transfer control to the kernel.
     bootm 0xbf020000
