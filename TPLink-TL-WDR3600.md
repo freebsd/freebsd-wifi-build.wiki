@@ -43,7 +43,7 @@ db12x> tftpboot 0x80050000 tl-wdr3600.factory.img
 * Copy it into flash
 
 ```
-db12x> cp.b 0x81000000 0x9f020000 0x7b0000
+db12x> cp.b 0x80050000 0x9f020000 0x7b0000
 
 Copy to Flash... write addr: 9f020000
 done
