@@ -27,10 +27,10 @@ It'll spit out a factory image in /tftpboot/ that you flash.
 * Erase the flash:
 
 ```
-db12x> erase 0x9f020000 +7c0000
+db12x> erase 0x9f020000 +7b0000
 
-First 0x2 last 0x7d sector size 0x10000                                                                                                                                                                                                  125
-Erased 124 sectors
+First 0x2 last 0x7c sector size 0x10000                                                                                                                                                                                                  124
+Erased 123 sectors
 ```
 
 * TFTP the factory image over
@@ -43,7 +43,7 @@ db12x> tftpboot 0x80050000 tl-wdr3600.factory.img
 * Copy it into flash
 
 ```
-db12x> cp.b 0x81000000 0x9f020000 0x7c0000
+db12x> cp.b 0x81000000 0x9f020000 0x7b0000
 
 Copy to Flash... write addr: 9f020000
 done
