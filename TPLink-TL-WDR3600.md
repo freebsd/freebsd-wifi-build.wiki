@@ -5,8 +5,8 @@ These are just notes for the TP-Link TL-WDR3600 (Ver 1.5).
 * AR9344, 560MHz
 * 128MB RAM
 * 8MB flash
-* 2x2 2GHz SoC wifi
-* 2x2 5GHz AR9580 wifi
+* 2x2 11ng 2GHz SoC wifi
+* 2x2 11na 5GHz AR9580 wifi
 * 2x USB 2.0 ports
 * 5 port gigabit ethernet switch (AR8327N)
 
