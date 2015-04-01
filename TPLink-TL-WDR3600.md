@@ -1,5 +1,3 @@
-These are just notes for the TP-Link TL-WDR3600 (Ver 1.5).
-
 ## Hardware
 
 * AR9344, 560MHz
@@ -37,7 +35,7 @@ Erased 123 sectors
 ```
 db12x> setenv ipaddr <your ip>
 db12x> setenv serverip <tftp server ip>
-db12x> tftpboot 0x80050000 tl-wdr3600.factory.img
+db12x> tftpboot 0x80050000 tl-wdr3600.factory.bin
 ```
 
 * Copy it into flash
