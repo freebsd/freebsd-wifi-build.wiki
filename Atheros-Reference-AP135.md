@@ -113,7 +113,7 @@ Erased 120 sectors
 Copy over the kernel:
 
 ```
-ath> tftpboot 0x800050000 kernel.AP135.lzma.uImage
+ath> tftpboot 0x80050000 kernel.AP135.lzma.uImage
 Trying eth0
 dup 1 speed 1000
 Using eth0 device
