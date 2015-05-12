@@ -92,8 +92,8 @@ The development board breaks these out:
 - Setup the default IP address for local and tftp server:
 
 ```
-    ar7240> setenv ipaddr 192.168.169.3
-    ar7240> setenv serverip 192.168.169.2
+    ar7240> setenv ipaddr 192.168.13.10
+    ar7240> setenv serverip 192.168.13.11
 ```
 
 - TFTP and flash the combined userland/kernel. Ensure that the resulting image is no bigger than 0xfbb000 bytes else you will overwrite the calibration data!
@@ -433,7 +433,7 @@ wlan0: flags=8943<UP,BROADCAST,RUNNING,PROMISC,SIMPLEX,MULTICAST> metric 0 mtu 1
         ether c4:93:00:00:3c:c9
         media: IEEE 802.11 Wireless Ethernet autoselect mode 11ng <hostap>
         status: running
-        ssid CACHEBOY_GOAWAYTOM channel 1 (2412 MHz 11g ht/20) bssid c4:93:00:00:3c:c9
+        ssid CACHEBOY_2GHZ channel 1 (2412 MHz 11g ht/20) bssid c4:93:00:00:3c:c9
         regdomain FCC country US ecm authmode WPA1+WPA2/802.11i privacy MIXED
         deftxkey 2 TKIP 2:128-bit txpower 30 scanvalid 60 protmode CTS
         ampdulimit 64k ampdudensity 8 shortgi wme burst dtimperiod 1 -dfs
