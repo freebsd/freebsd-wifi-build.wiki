@@ -409,7 +409,7 @@ wlan0: bpf attached
 wlan0: bpf attached
 wlan0: Ethernet address: c4:93:00:00:3c:c9
 Configuration file: /var/run/hostapd.wlan0.conf
-Using interface wlan0 with hwaddr c4:93:00:00:3c:c9 and ssid "CACHEBOY_GOAWAYTOM"
+Using interface wlan0 with hwaddr c4:93:00:00:3c:c9 and ssid "CACHEBOY_2GHZ"
 *** Interface: wlan0: done
 *** Interface: bridge0: start
 bridge0: bpf attached
