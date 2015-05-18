@@ -22,10 +22,13 @@ The build scripts make a few assumptions:
 - Check out a source tree - I use /data/freebsd/head/src
 - Check out these build scripts - I use /data/freebsd/build
 - Make sure you've written, adapted or checked the configuration file in question - here these live in /data/freebsd/build/cfg/
+- Install the required packages - for now is is 'lzma' and 'uboot-mkimage'.
 
 Here's an example of how to get started:
 
 ```
+$ sudo pkg install lzma uboot-mkimage perl5
+<this part will run as root; but all of the build below can happen as a user>
 $ mkdir -p /data/freebsd/head/src
 $ cd /data/freebsd
 $ git clone git@github.com:freebsd/freebsd-wifi-build /data/freebsd/build
