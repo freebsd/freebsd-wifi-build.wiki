@@ -23,6 +23,10 @@ The global configuration parameters, well, control the system-level options.
 - kernel_modules : a list of kernel modules to load
 - network_interfaces : the network interfaces to configure, in order.
 
+The list of network interfaces is not strictly a list of actual network interfaces - it's a list of configuration file entries that start with netif_. In the examples below, anything starting with netif_NAME_ will have the NAME piece substituted with whatever is in the network_interfaces list above.
+
+Normally it'd just be 1:1 (eg arge0, ath0, wlan0) however you can't have a '.' in the variable name or it isn't a valid variable name. So for example, you can name something arge0_1 and then in the configuration section set the name to 'arge0.1'.
+
 Example:
 
 ```
