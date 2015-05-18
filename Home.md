@@ -22,7 +22,7 @@ The build scripts make a few assumptions:
 - Check out a source tree - I use /data/freebsd/head/src
 - Check out these build scripts - I use /data/freebsd/build
 - Make sure you've written, adapted or checked the configuration file in question - here these live in /data/freebsd/build/cfg/
-- Install the required packages - for now is is 'lzma' and 'uboot-mkimage'.
+- Install the required packages - for now is is 'lzma', 'perl5' and 'uboot-mkimage'.
 
 Here's an example of how to get started:
 
