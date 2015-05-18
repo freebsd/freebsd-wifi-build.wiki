@@ -19,11 +19,23 @@ The build scripts make a few assumptions:
 
 # Setup
 
-- Check out a source tree - I use /data/freebsd/mips/head/src
+- Check out a source tree - I use /data/freebsd/head/src
 - Check out these build scripts - I use /data/freebsd/build
-- Make sure /tftpboot/ exists and you can write to it
 - Make sure you've written, adapted or checked the configuration file in question - here these live in /data/freebsd/build/cfg/
-- cd /data/freebsd/mips/head/src/
-- /data/freebsd/build/bin/build (platformname)
 
-It should put the kernel, mfsroot and relevant flash files in /tftpboot/ .
+Here's an example of how to get started:
+
+```
+$ mkdir -p /data/freebsd/head/src
+$ cd /data/freebsd
+$ git clone git@github.com:freebsd/freebsd-wifi-build /data/freebsd/build
+$ svn checkout https://svn.freebsd.org/base/head /data/freebsd/head/src
+$ cd /data/freebsd/mips/head/src/
+$ /data/freebsd/build/bin/build (platformname)
+```
+It should put the kernel, mfsroot and relevant flash files in ../tftpboot/ .
+If you wish to copy things into /tftpboot, then just do
+
+```
+$ cp -vf ../tftpboot/* /tftpboot/
+```
