@@ -15,7 +15,7 @@
 * checkout freebsd-head somewhere
 ```
 $ cd /path/to/freebsd
-$ /path/to/freebsd-wifi-build/bin/build tl-wdr3600
+$ /path/to/freebsd-wifi-build/build/bin/build tl-wdr3600
 ```
 
 It'll spit out a factory image in /tftpboot/ that you flash.
