@@ -22,6 +22,8 @@ It'll spit out a factory image in /tftpboot/ that you flash.
 
 ## Flashing
 
+To get to the command prompt, very quickly enter `tpl` when the bootloader's one-second timeout.
+
 * Erase the flash:
 
 ```
