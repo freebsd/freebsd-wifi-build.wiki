@@ -77,7 +77,7 @@ It's the same as the TL-WR1043nd (and 1043nd v2) - it's in a different spot on t
 
 * http://wiki.openwrt.org/toh/tp-link/tl-wr1043nd
 
-An image on the location and pin out: https://imgur.com/7GVJfcM
+An image of the location and pin out: https://imgur.com/7GVJfcM
 
 
 ## Bootloader messages
