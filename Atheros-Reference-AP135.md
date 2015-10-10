@@ -100,14 +100,15 @@ The tftpboot kernel (kernel.AP135); compressed kernel (kernel.AP135.lzma.uImage)
 
 ### Flashing the unit
 
-Erase the rootfs+kernel partition - for now the images fit within an 8MiB size, even though the flash is 16MiB.
+The kernel is larger than the provided flash image size, so we're going to ignore the flash layout expected and instead do our own.
 
+We'll erase the flash out to cover a 2MB kernel and 6MB rootfs image and then we'll reset the boot environment to boot from that new location.
 ```
-ath> erase 0x9f050000 +0x780000
+ath> erase 0x9f050000 +0x800000
 Erasing flash... 
-First 0x5 last 0x7c sector size 0x10000
- 124
-Erased 120 sectors
+First 0x5 last 0x84 sector size 0x10000
+ 132
+Erased 128 sectors
 ```
 
 Copy over the kernel:
@@ -127,9 +128,8 @@ Loading: #################################################################
 	 ######
 done
 Bytes transferred = 1357553 (14b6f1 hex)
-ath> cp.b 0x80050000 0x9f680000 $filesize
-Copy to Flash... write addr: 9f680000
-done
+ath> cp.b 0x80050000 0x9f050000 $filesize
+Copy to Flash... write addr: 9f050000
 ath> 
 ```
 Copy over the rootfs:
@@ -157,11 +157,29 @@ Loading: #################################################################
 	 ####################
 done
 Bytes transferred = 4424704 (438400 hex)
-ath> cp.b 0x80050000 0x9f050000 $filesize
-Copy to Flash... write addr: 9f050000
+ath> cp.b 0x80050000 0x9f250000 $filesize
+Copy to Flash... write addr: 9f250000
 done
 ath>
 ```
+Then, set the new boot address:
+```
+ath> set bootcmd 'bootm 0x9f050000'
+ath> saveenv
+Saving Environment to Flash...
+Protect off 9F040000 ... 9F04FFFF
+Un-Protecting sectors 4..4 in bank 1
+Un-Protected 1 sectors
+Erasing Flash...Erasing flash... 
+First 0x4 last 0x4 sector size 0x10000
+   4
+Erased 1 sectors
+Writing to Flash... write addr: 9f040000
+done
+Protecting sectors 4..4 in bank 1
+Protected 1 sectors
+```
+You should see bootcmd now be the above string.
 
 Finally, boot:
 
