@@ -27,7 +27,7 @@ Note: This isn't exhaustive; you should check the wiki list and cfg
 - [WR-1043nd](TpLinkTLWR1043ND)
 - TL-WR1043nd v2
 - TL-WDR3600 (1.5)
-- TL-MR3020
+- [TL-MR3020](TpLinkTLMR3020)
 
 ## D-Link
 
