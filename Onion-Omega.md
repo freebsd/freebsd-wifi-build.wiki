@@ -79,9 +79,9 @@ Omega> setenv serverip 192.168.13.1
 Omega> tftpboot 0x80600000 onionomega.factory.bin
 Ethernet mode (duplex/speed): 1/100 Mbps
 
-TFTP from IP: 10.1.1.16
-      Our IP: 10.1.1.21
-    Filename: 'freebsd.010.bin'
+TFTP from IP: 192.168.13.1
+      Our IP: 192.168.13.10
+    Filename: 'onionomega.factory.bin'
 Load address: 0x80600000
        Using: eth0
 
@@ -115,9 +115,9 @@ Omega> setenv serverip 192.168.13.1
 Omega> tftpboot 0x80020000 onionomega.factory.bin
 Ethernet mode (duplex/speed): 1/100 Mbps
 
-TFTP from IP: 10.1.1.16
-      Our IP: 10.1.1.21
-    Filename: 'freebsd.010.bin'
+TFTP from IP: 192.168.13.1
+      Our IP: 192.168.13.10
+    Filename: 'onionomega.factory.bin'
 Load address: 0x80020000
        Using: eth0
 
