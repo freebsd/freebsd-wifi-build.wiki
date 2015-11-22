@@ -99,8 +99,8 @@ The image expects to find a root file system on the internal flash, and that sti
 
 # Burning FreeBSD into the flash
 ```
-Omega> erase 0x9f020000 +0xdc0000
-Erase FLASH from 0x9F020000 to 0x9FDDFFFF in bank #1
+Omega> erase 0x9f020000 +0xf80000
+Erase FLASH from 0x9F020000 to 0x9FF9FFFF in bank #1
 Erasing: #######################################
          #######################################
          #######################################
@@ -108,7 +108,7 @@ Erasing: #######################################
          #######################################
          #########################
 
-Erased sectors: 220
+Erased sectors: 250
 Omega> 
 Omega> setenv ipaddr 192.168.13.10
 Omega> setenv serverip 192.168.13.1
