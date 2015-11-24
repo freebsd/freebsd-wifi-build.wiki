@@ -172,3 +172,20 @@ FreeBSD/mips (freebsd-wifi) (ttyu0)
 
 login: 
 ```
+
+
+# Controlling the Relay Expansion
+The relay expansion can be used to switch up to 120V AC or 24V DC
+There are two relays on each expansion, numbered 0 and 1
+To activate relay #0:
+```
+printf '\01' | i2c -a 0x27 -d w -o 0x09 -c 1
+```
+To activate relay #1, send \02, to activate both, send \03
+
+The relay expansion is also stackable, up to 8 of them for a total of 16 relays. Each relay has a set of 3 dip switches on it that are used to control its address. The result is the relays will have I2C addresses ranging from 0x20 to 0x27
+
+You can probe for the available I2C devices with this command:
+```
+i2c -s
+```
