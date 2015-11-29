@@ -99,8 +99,6 @@ To TFTP boot a kernel, just for testing:
     Bytes transferred = 1423145 (15b729 hex)
     ath> bootm 0x80600000
 
-To flash, we first have to delete the existing image, and then put the kernel in the right place. The default boot line is:
+## Flashing
 
-    bootcmd=bootm 0x9f300000
-
-So that's where it has to start.
+We can't currently flash the unit; unfortunately it expects the kernel to be at the 3MB offset in the 4MB flash and we just don't fit in that space at the moment.
