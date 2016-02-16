@@ -12,7 +12,7 @@ The Onion Omega (https://onion.io/omega/) is an AR9330 based board with:
 - 1x1 2GHz 802.11b/g/n support
 - 16MiB NOR flash
 - 64MiB RAM
-- Five 10/100 ethernet ports via an on-chip ethernet switch
+- 10/100 ethernet port
 - USB host port
 - RS232 console port
 - Lots of GPIO pins
