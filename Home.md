@@ -34,7 +34,7 @@ $ cd /data/freebsd
 $ git clone git@github.com:freebsd/freebsd-wifi-build /data/freebsd/build
 $ svn checkout https://svn.freebsd.org/base/head /data/freebsd/head/src
 $ cd /data/freebsd/head/src/
-$ /data/freebsd/build/bin/build (platformname)
+$ /data/freebsd/build/build/bin/build (platformname)
 ```
 It should put the kernel, mfsroot and relevant flash files in ../tftpboot/ .
 If you wish to copy things into /tftpboot, then just do
