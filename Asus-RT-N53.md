@@ -5,6 +5,7 @@ Asus RT-N53 is Broadcom-based board with:
 * 8MiB flash (SPI-mx25l)
 * WiFi BGN chip
 * Ether Roboswitch 5x100M 
+
 ## How to build
 
 * Check out freebsd-HEAD to /path/to/src
@@ -14,6 +15,7 @@ Asus RT-N53 is Broadcom-based board with:
 $ cd /path/to/src
 $ ../freebsd-wifi-build/bin/build bcm-trx
 ```
+
 ## How to flash (using tftp)
 
 * Setup your host as 192.168.1.100
@@ -24,6 +26,7 @@ $ cd /path/to/tftpboot
 $ tftp 192.168.1.1
 tftp> mode binary
 tftp> put bcm-trx.trx
+```
 * Power on router
 * TFTP establishes connection to router and start writing session
 * Wait for 2-3 minutes after TFTP session completion (flash is slow for writing, so it takes few minutes).
@@ -36,6 +39,7 @@ It's easier to verify this with the serial port wired up.
 * Please email freebsd-embedded@freebsd.org and we'll figure out how to fix it.
 
 ## Boot log
+
 ```
 CFE version 5.70.55.33 @VERSION_TYPE@ based on BBP 1.0.37 for BCM947XX (32bit,SP,LE)
 Build Date: 三  1月  2 13:05:22 CST 2013 (root@raymonddev-vm)
