@@ -18,7 +18,9 @@
 - The kernel needs patching to force 32mb of RAM in src/sys/mips/atheros/ar71xx_machdep.c
 - The default redboot init script uses "go" rather than "exec", so the current method of extracting the Redboot setup+environment (passed in registers a0->a3) does not work
 - The current workaround is to reflash the unit, then using the console and run "fconfig" to modify the startup script to use "exec" rather than "go"
-## Dmesg
+
+Dmesg
+-----
 
     
     Looking for PHY for MAC unit 0
