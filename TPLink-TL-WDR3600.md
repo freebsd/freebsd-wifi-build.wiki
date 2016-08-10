@@ -22,6 +22,12 @@ It'll spit out a factory image in /tftpboot/ that you flash.
 
 ## Flashing
 
+Easy way:
+If you're still on stock firmware you can flash the firmware directly from the Web Interface.
+
+Just point to the path of your "tl-wdr3600.factory.bin". The router will then reboot right into FreeBSD.
+
+
 To get to the command prompt, very quickly enter `tpl` when the bootloader's one-second timeout.
 
 * Erase the flash:
