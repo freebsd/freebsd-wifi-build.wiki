@@ -9,8 +9,7 @@ TBD: include the openvpn configuration file as an example!
 system_hostname="freebsd-carambola2"
 
 # Modules to load
-kernel_modules="bridgestp if_bridge random ipfw libalias ipfw_nat if_gre 
-if_gif if_vlan if_tap if_tun"
+kernel_modules="bridgestp if_bridge random ipfw libalias ipfw_nat if_gre if_gif if_vlan if_tap if_tun"
 
 # Services to start
 services_list="dropbear dnsmasq openvpn"
