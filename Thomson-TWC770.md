@@ -14,6 +14,7 @@ Stock bootloader doesn't provide TFTP server/console. But it does:
 * Stop other threads different from first
 * Configure I/D caches
 * Configure SDRAM
+* Unpack (LZMA) stage2 bootloader (Firmware with magic = 0x3380)
 
 ## Firmware
 
