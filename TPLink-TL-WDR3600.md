@@ -166,3 +166,7 @@ $ /path/to/freebsd-wifi-build/build/bin/build tl-wr3600
 ## Default login details
 
 * All the ethernet ports should work - it's on 192.168.1.20/24, user 'user' and 'root' have no passwords. You can telnet in as the user 'user'.
+
+## Recovery fallback
+
+In case you've messed up your configuration, the TL-WDR3600 configuration as of ea5ac953bac1fef0ac804e0327b72dc9126c361b features a recovery fallback feature. Holding the WPS button during the boot process will cause the boot process to use the default `rc.conf` rather than the configuration generally saved on your cfg partition.
