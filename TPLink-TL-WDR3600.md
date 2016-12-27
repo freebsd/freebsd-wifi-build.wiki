@@ -169,4 +169,4 @@ $ /path/to/freebsd-wifi-build/build/bin/build tl-wr3600
 
 ## Recovery fallback
 
-In case you've messed up your configuration, the TL-WDR3600 configuration as of ea5ac953bac1fef0ac804e0327b72dc9126c361b features a recovery fallback feature. Holding the WPS button during the boot process will cause the boot process to use the default `rc.conf` rather than the configuration generally saved on your cfg partition.
+In case you've messed up your configuration, the TL-WDR3600 configuration as of `ea5ac953bac1fef0ac804e0327b72dc9126c361b` features a recovery fallback feature. Holding the WPS button during the boot process will cause the boot process to use the default `rc.conf` rather than the configuration generally saved on your cfg partition.
