@@ -159,7 +159,7 @@ db12x>
 * Check out FreeBSD-HEAD
 * Run:
 ```
-$ /path/to/freebsd-wifi-build/build/bin/build tl-wr3600
+$ /path/to/freebsd-wifi-build/build/bin/build tl-wdr3600
 ```
 * The image is in /tftpboot/tl-wdr3600.factory.bin
 
