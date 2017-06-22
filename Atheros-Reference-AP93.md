@@ -52,6 +52,11 @@ Loading: #################################################################
          #############################
 done
 Bytes transferred = 7134208 (6cdc00 hex)
+ar7240> erase 0xbf080000 +0x00800000
+Erase Flash from 0xbf080000 to 0xbf87ffff in Bank # 1C
+First 0x8 last 0x87 sector size 0x10000
+ 135
+Erased 128 sectors
 ar7240> cp.b 0x80050000 0xbf080000 $filesize
 Copy to Flash... write addr: bf080000
 done
