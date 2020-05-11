@@ -7,7 +7,7 @@
 * 2x2 11na 5GHz AR9580 wifi
 * 2x USB 2.0 ports
 * 5 port gigabit ethernet switch (AR8327N)
-* ~ 20dBm on 2GHz, ~ 16dBm on 5GHz
+* ~ 20dBm on 2GHz, ~14dBm on 5GHz (36-48), ~ 17dBm on 5GHz (149-165)
 
 ## Building
 
